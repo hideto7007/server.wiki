@@ -13,4 +13,19 @@
 				utils.CreateErrorMessage("payment_date", "報酬日付は必須です。"),
 			},
 		}
+
+
+// 型制約を使ったソート関数
+func Sort[T interface{ GetField() string }](sortData []T) {
+	sort.SliceStable(
+		sortData, func(i, j int) bool {
+			return sortData[i].GetField() < sortData[j].GetField()
+		},
+	)
+}
+
+// ErrorMessagesにGetFieldメソッドを追加
+func (e utils.ErrorMessages) GetField() string {
+	return e.Field
+}
 ```
