@@ -73,6 +73,7 @@ func (tg *TokenDataFetcher) NewToken(UserId int, ExpirationDate int) (string, er
 - destinationはモック生成後
 
 ```bash
+go install github.com/uber-go/mock/mockgen@latest
 mockgen -source=./utils/utils.go -destination=./mock/utils/utils_mock.go
 ```
 
